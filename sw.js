@@ -1,5 +1,5 @@
 /** Keeps the whole game on the phone. The build fills in the version and the file list. A new version takes over the next time the game is opened. */
-const CACHE = 'northwoods-44b7658aff62', FILES = ["./","assets/index-BDniWVqj.js","assets/index-BnfO7LcB.css","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","packs/core.js","packs/mine.js","packs/movie.js","packs/town.js"];
+const CACHE = 'northwoods-993651086d4a', FILES = ["./","assets/index-DUJMTi9L.js","assets/index-QaKW6042.css","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","packs/core.js","packs/mine.js","packs/movie.js","packs/town.js"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('northwoods-') && n !== CACHE).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => { if (e.request.method === 'GET' && e.request.url.startsWith(self.registration.scope)) e.respondWith(caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true, ignoreVary: true })).then((r) => r ?? fetch(e.request))); });
